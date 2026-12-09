@@ -111,10 +111,18 @@ portfolio-vicky/
 ### Build para Produção
 
 ```bash
-npm run build
+npm run build        # gera dist/ para pré-visualização local
+npm run build:docs   # gera docs/, pasta publicada pelo GitHub Pages
 ```
 
-Os arquivos otimizados estarão na pasta `dist/`. Ao dar push na `main`, o GitHub Actions publica essa pasta automaticamente no GitHub Pages.
+Para publicar uma atualização, gere a pasta `docs/` e envie o commit:
+
+```bash
+npm run build:docs
+git add docs
+git commit -m "build: publica o site"
+git push
+```
 
 ---
 
