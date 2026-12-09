@@ -7,9 +7,9 @@
   ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.17-38B2AC?style=for-the-badge&logo=tailwind-css)
   ![Vite](https://img.shields.io/badge/Vite-7.2.0-646CFF?style=for-the-badge&logo=vite)
   
-  **Um portfolio moderno e responsivo construído com React, Tailwind CSS e Material Design**
+  **Um portfólio editorial em papel lilás, construído com React, Tailwind CSS e Vite**
   
-  [🌐 Ver Demo](https://github.com/vickyAqui/portfolio) • [📧 Contato](mailto:galaxy.o.peixoto@gmail.com) • [💼 LinkedIn](https://www.linkedin.com/in/victoria-peixoto-de-oliveira-154970356/)
+  [🌐 Ver Demo](https://vickyAqui.github.io/portfolio-vicky/) • [📧 Contato](mailto:galaxy.o.peixoto@gmail.com) • [💼 LinkedIn](https://www.linkedin.com/in/victoria-peixoto-de-oliveira-154970356/)
 
 </div>
 
@@ -17,16 +17,17 @@
 
 ## ✨ Sobre o Projeto
 
-Portfolio pessoal desenvolvido para apresentar minhas habilidades como desenvolvedora Full Stack. O projeto conta com design limpo e moderno, seguindo os princípios do Material Design, e está disponível em **Português e Inglês**.
+Portfólio pessoal desenvolvido para apresentar minhas habilidades como desenvolvedora Full Stack. A direção visual é de **caderno editorial**: papel lilás, tinta quase preta, linhas finas, fichas, carimbos e tipografia com personalidade — sem gradientes, vidro ou brilhos. Disponível em **Português e Inglês**.
 
 ### 🎯 Principais Características
 
-- 🌍 **Bilíngue** - Suporte completo para Português e Inglês
-- 🎨 **Material Design** - Interface moderna e clean
-- 📱 **Responsivo** - Funciona perfeitamente em todos os dispositivos
-- ⚡ **Performance** - Otimizado com Vite para carregamento rápido
-- 🎭 **Animações Suaves** - Transições e efeitos elegantes
-- 🌈 **Paleta Purple** - Design consistente com cores roxas elegantes
+- 🌍 **Bilíngue** - Suporte completo para Português e Inglês, incluindo título da aba e `lang`
+- 📐 **Estética editorial** - Grade visível, sombras sólidas, réguas e numeração de seção
+- 🔤 **Tipografia autoral** - Bricolage Grotesque, Instrument Sans, Newsreader e IBM Plex Mono
+- 📱 **Responsivo** - Layout testado de 390px a 1440px, sem overflow horizontal
+- 🧭 **Navegação com scroll-spy** - A seção atual fica destacada no menu
+- ♿ **Acessibilidade** - Foco visível, rótulos ARIA, menu com Esc e respeito a `prefers-reduced-motion`
+- ⚡ **Performance** - Build otimizado com Vite
 
 ---
 
@@ -47,7 +48,7 @@ Portfolio pessoal desenvolvido para apresentar minhas habilidades como desenvolv
 ## 📂 Estrutura do Projeto
 
 ```
-portfolio/
+portfolio-vicky/
 ├── src/
 │   ├── components/       # Componentes React
 │   │   ├── About.jsx
@@ -57,18 +58,22 @@ portfolio/
 │   │   ├── Navbar.jsx
 │   │   ├── Projects.jsx
 │   │   ├── ScrollProgress.jsx
+│   │   ├── SectionHeading.jsx
 │   │   └── Skills.jsx
 │   ├── contexts/         # Context API
 │   │   └── LanguageContext.jsx
+│   ├── hooks/            # Hooks customizados
+│   │   └── useActiveSection.js
 │   ├── translations/     # Arquivos de tradução
 │   │   └── translations.js
-│   ├── App.jsx          # Componente principal
-│   ├── main.jsx         # Entry point
-│   └── index.css        # Estilos globais
-├── public/              # Arquivos públicos
-├── tailwind.config.js   # Configuração Tailwind
-├── vite.config.js       # Configuração Vite
-└── package.json         # Dependências
+│   ├── App.jsx           # Componente principal
+│   ├── main.jsx          # Entry point
+│   └── index.css         # Estilos globais e componentes
+├── public/               # Arquivos públicos (favicon)
+├── .github/workflows/    # Deploy automático no GitHub Pages
+├── tailwind.config.js    # Cores, fontes e sombras
+├── vite.config.js        # Configuração Vite
+└── package.json          # Dependências
 ```
 
 ---
@@ -84,8 +89,8 @@ portfolio/
 
 1. **Clone o repositório**
    ```bash
-   git clone https://github.com/vickyAqui/portfolio.git
-   cd portfolio
+   git clone https://github.com/vickyAqui/portfolio-vicky.git
+   cd portfolio-vicky
    ```
 
 2. **Instale as dependências**
@@ -99,7 +104,7 @@ portfolio/
    ```
 
 4. **Acesse no navegador**
-   ```
+   ```bash
    http://localhost:5173
    ```
 
@@ -109,57 +114,68 @@ portfolio/
 npm run build
 ```
 
-Os arquivos otimizados estarão na pasta `dist/`
+Os arquivos otimizados estarão na pasta `dist/`. Ao dar push na `main`, o GitHub Actions publica essa pasta automaticamente no GitHub Pages.
 
 ---
 
 ## 🎨 Seções do Portfolio
 
 ### 🏠 Hero
-Seção inicial com apresentação, foto de perfil e links para redes sociais.
+Abertura em formato de capa: nome em display, apresentação, foto em moldura de papel e um pequeno quadro de números.
 
 ### 👤 Sobre Mim
-Informações pessoais, localização, status de disponibilidade e estatísticas.
+Citação em serifa, texto de apresentação e uma “ficha rápida” com localização, status, educação e momento atual.
 
 ### 💻 Habilidades
-Demonstração visual das tecnologias e ferramentas que domino, com barras de progresso.
+Inventário em três colunas (Frontend, Backend, Ferramentas) com medidor de conforto por tecnologia, legenda e lista de ferramentas do dia a dia.
 
 ### 📁 Projetos
-Galeria de projetos desenvolvidos, com links para GitHub e demonstrações.
+Projeto em destaque e um arquivo de projetos em lista, com tecnologias, links para código e um convite final para o GitHub.
 
 ### 📧 Contato
-Formulário de contato funcional e informações para conexão.
+Ficha de contato com disponibilidade, e-mail, localização e redes, além de um formulário que abre o app de e-mail com a mensagem pronta.
 
 ---
 
 ## 🌍 Sistema de Tradução
 
-O portfolio possui suporte completo para **Português** e **Inglês**, com alternância instantânea através do botão no navbar.
+O portfólio possui suporte completo para **Português** e **Inglês**, com alternância instantânea pelo seletor `PT / EN` no menu.
 
 **Implementação:**
 - Context API para gerenciamento de estado
 - Arquivo centralizado de traduções
-- Tradução de todos os componentes e textos
+- Tradução de todos os componentes, textos, título da aba e atributo `lang`
 
 ---
 
 ## 📱 Responsividade
 
 O design é totalmente responsivo e otimizado para:
-- 📱 Smartphones (320px+)
+- 📱 Smartphones (390px+)
 - 📱 Tablets (768px+)
 - 💻 Laptops (1024px+)
 - 🖥️ Desktops (1440px+)
 
 ---
 
+## ✅ Qualidade
+
+```bash
+npm run lint    # ESLint
+npm run build   # Build de produção
+```
+
+O layout foi verificado em 390px, 768px e 1440px: sem overflow horizontal, menu mobile funcional, troca de idioma e scroll-spy ativos, console sem erros.
+
+---
+
 ## 🎯 Próximas Melhorias
 
-- [ ] Integração com EmailJS para formulário de contato
+- [ ] Integração com EmailJS para envio direto do formulário
 - [ ] Modo escuro (Dark Mode)
-- [ ] Blog integrado
-- [ ] Animações com Framer Motion
+- [ ] Filtros por tecnologia no arquivo de projetos
 - [ ] Sistema de CMS para projetos
+- [ ] Testes automatizados de acessibilidade
 
 ---
 
@@ -196,11 +212,3 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
   ⭐ Se você gostou deste projeto, considere dar uma estrela!
 
 </div>
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

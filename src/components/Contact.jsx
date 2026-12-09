@@ -1,204 +1,244 @@
 import { useState } from 'react';
-import { HiMail, HiPhone, HiLocationMarker, HiPaperAirplane } from 'react-icons/hi';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { HiMail, HiLocationMarker, HiPaperAirplane } from 'react-icons/hi';
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations/translations';
+import SectionHeading from './SectionHeading';
+
+const EMAIL = 'galaxy.o.peixoto@gmail.com';
+const GITHUB = 'https://github.com/vickyAqui';
+const LINKEDIN = 'https://www.linkedin.com/in/victoria-peixoto-de-oliveira-154970356/';
 
 const Contact = () => {
   const { language } = useLanguage();
   const t = translations[language];
-  
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
+  const [feedback, setFeedback] = useState('');
 
-  const handleChange = (e) => {
+  const handleChange = (event) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [event.target.name]: event.target.value,
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Aqui você pode adicionar a lógica para enviar o formulário
-    // Por exemplo, usando EmailJS, uma API backend, etc.
-    console.log('Form data:', formData);
-    alert(language === 'pt' ? 'Mensagem enviada! (Configure um serviço de email para funcionar)' : 'Message sent! (Configure an email service to work)');
-    setFormData({ name: '', email: '', subject: '', message: '' });
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const subject = encodeURIComponent(formData.subject || 'Contato — portfólio');
+    const body = encodeURIComponent(
+      `${formData.message}\n\n— ${formData.name}\n${formData.email}`
+    );
+
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    setFeedback(t.contact.sent);
   };
 
-  return (
-    <section id="contact" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            {t.contact.title}
-          </h2>
-          <div className="w-20 h-1 bg-purple-500 mx-auto mb-4"></div>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            {t.contact.subtitle}
-          </p>
-        </div>
+  const contactItems = [
+    {
+      label: t.contact.email,
+      value: EMAIL,
+      href: `mailto:${EMAIL}`,
+      Icon: HiMail,
+    },
+    {
+      label: 'GitHub',
+      value: 'github.com/vickyAqui',
+      href: GITHUB,
+      Icon: FaGithub,
+      external: true,
+    },
+    {
+      label: t.contact.location,
+      value: language === 'pt' ? 'São Paulo, SP - Brasil' : 'São Paulo, SP - Brazil',
+      Icon: HiLocationMarker,
+    },
+  ];
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Informações de contato */}
+  const socials = [
+    { label: 'GitHub', href: GITHUB, Icon: FaGithub, external: true },
+    { label: 'LinkedIn', href: LINKEDIN, Icon: FaLinkedin, external: true },
+    { label: 'Email', href: `mailto:${EMAIL}`, Icon: FaEnvelope },
+  ];
+
+  const fields = [
+    {
+      id: 'name',
+      type: 'text',
+      label: t.contact.form.name,
+      placeholder: t.contact.form.namePlaceholder,
+      autoComplete: 'name',
+      half: true,
+    },
+    {
+      id: 'email',
+      type: 'email',
+      label: t.contact.form.email,
+      placeholder: t.contact.form.emailPlaceholder,
+      autoComplete: 'email',
+      half: true,
+    },
+    {
+      id: 'subject',
+      type: 'text',
+      label: t.contact.form.subject,
+      placeholder: t.contact.form.subjectPlaceholder,
+      autoComplete: 'off',
+      half: false,
+    },
+    {
+      id: 'message',
+      type: 'textarea',
+      label: t.contact.form.message,
+      placeholder: t.contact.form.messagePlaceholder,
+      autoComplete: 'off',
+      half: false,
+    },
+  ];
+
+  return (
+    <section id="contact" className="relative py-20 sm:py-28">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <SectionHeading
+          index="05"
+          kicker={t.contact.title}
+          title={t.contact.heading}
+          accent={t.contact.headingAccent}
+          subtitle={t.contact.subtitle}
+        />
+
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          {/* Details */}
           <div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">
-              {language === 'pt' ? 'Informações de Contato' : 'Contact Information'}
-            </h3>
-            <p className="text-gray-600 mb-8">
-              {language === 'pt' ? 'Estou sempre aberta a discutir novos projetos, ideias criativas ou oportunidades de fazer parte da sua visão.' : "I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision."}
+            <span className="stamp">{t.contact.availability}</span>
+
+            <p className="mt-5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-soft">
+              {t.contact.response}
             </p>
 
-            <div className="space-y-6">
-              <div className="flex items-start group">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-purple-500 text-white group-hover:scale-110 transition-transform">
-                    <HiMail className="h-6 w-6" />
-                  </div>
-                </div>
-                <div className="ml-4">
-                  <h4 className="text-lg font-medium text-gray-900">{t.contact.email}</h4>
-                  <p className="text-gray-600">galaxy.o.peixoto@gmail.com</p>
-                </div>
-              </div>
-
-              <div className="flex items-start group">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-purple-500 text-white group-hover:scale-110 transition-transform">
-                    <HiPhone className="h-6 w-6" />
-                  </div>
-                </div>
-                <div className="ml-4">
-                  <h4 className="text-lg font-medium text-gray-900">GitHub</h4>
-                  <p className="text-gray-600">github.com/vickyAqui</p>
-                </div>
-              </div>
-
-              <div className="flex items-start group">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-purple-500 text-white group-hover:scale-110 transition-transform">
-                    <HiLocationMarker className="h-6 w-6" />
-                  </div>
-                </div>
-                <div className="ml-4">
-                  <h4 className="text-lg font-medium text-gray-900">{t.contact.location}</h4>
-                  <p className="text-gray-600">{language === 'pt' ? 'São Paulo, SP - Brasil' : 'São Paulo, SP - Brazil'}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Social links */}
-            <div className="mt-8">
-              <h4 className="text-lg font-medium text-gray-900 mb-4">Redes Sociais</h4>
-              <div className="flex space-x-4">
-                <a 
-                  href="https://github.com/vickyAqui" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 bg-white rounded-lg text-gray-700 hover:bg-purple-100 hover:text-purple-600 transition-colors shadow-sm"
-                  title="GitHub"
+            <dl className="mt-5 border-t-2 border-ink">
+              {contactItems.map(({ label, value, href, Icon, external }) => (
+                <div
+                  key={label}
+                  className="flex items-center gap-3 border-b border-ink/15 py-3.5"
                 >
-                  <FaGithub className="w-6 h-6" />
-                </a>
-                <a 
-                  href="https://www.linkedin.com/in/victoria-peixoto-de-oliveira-154970356/" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 bg-white rounded-lg text-gray-700 hover:bg-purple-100 hover:text-purple-600 transition-colors shadow-sm"
-                  title="LinkedIn"
-                >
-                  <FaLinkedin className="w-6 h-6" />
-                </a>
-                <a 
-                  href="mailto:galaxy.o.peixoto@gmail.com" 
-                  className="p-3 bg-white rounded-lg text-gray-700 hover:bg-purple-100 hover:text-purple-600 transition-colors shadow-sm"
-                  title="Email"
-                >
-                  <FaTwitter className="w-6 h-6" />
-                </a>
+                  <Icon className="h-4 w-4 shrink-0 text-iris" />
+                  <dt className="shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-soft">
+                    {label}
+                  </dt>
+                  <span aria-hidden="true" className="mx-1 hidden flex-1 border-b border-dotted border-ink/25 sm:block" />
+                  {href ? (
+                    <dd className="ml-auto min-w-0 truncate sm:ml-0">
+                      <a
+                        href={href}
+                        target={external ? '_blank' : undefined}
+                        rel={external ? 'noopener noreferrer' : undefined}
+                        className="text-sm text-ink transition-colors hover:text-iris"
+                      >
+                        {value}
+                      </a>
+                    </dd>
+                  ) : (
+                    <dd className="ml-auto truncate text-sm text-ink sm:ml-0">{value}</dd>
+                  )}
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-7">
+              <p className="eyebrow">{t.contact.socials}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {socials.map(({ label, href, Icon, external }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                    className="group inline-flex items-center gap-2 border border-ink/20 bg-paper-2 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {label}
+                    <FiArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Formulário de contato */}
-          <div className="bg-gray-50 rounded-2xl shadow-md p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                  {t.contact.form.name}
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-                  placeholder={t.contact.form.namePlaceholder}
-                />
+          {/* Form */}
+          <div className="border-2 border-ink bg-paper-2 shadow-hard">
+            <div className="flex items-center justify-between border-b-2 border-ink px-5 py-3">
+              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink">
+                {t.contact.formTitle}
+              </span>
+              <span className="font-mono text-[9px] tracking-[0.16em] text-ink-soft">05</span>
+            </div>
+
+            <form onSubmit={handleSubmit} className="grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
+              {fields.map((field) => (
+                <div key={field.id} className={field.half ? '' : 'sm:col-span-2'}>
+                  <label
+                    htmlFor={field.id}
+                    className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-ink-soft"
+                  >
+                    {field.label}
+                  </label>
+
+                  {field.type === 'textarea' ? (
+                    <textarea
+                      id={field.id}
+                      name={field.id}
+                      value={formData[field.id]}
+                      onChange={handleChange}
+                      required
+                      rows="5"
+                      autoComplete={field.autoComplete}
+                      placeholder={field.placeholder}
+                      className="field resize-none"
+                    />
+                  ) : (
+                    <input
+                      type={field.type}
+                      id={field.id}
+                      name={field.id}
+                      value={formData[field.id]}
+                      onChange={handleChange}
+                      required
+                      autoComplete={field.autoComplete}
+                      placeholder={field.placeholder}
+                      className="field"
+                    />
+                  )}
+                </div>
+              ))}
+
+              <div className="flex flex-col gap-4 pt-1 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+                <p className="flex max-w-[19rem] items-start gap-2 text-[11px] leading-relaxed text-ink-soft">
+                  <HiMail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-iris" />
+                  {t.contact.formNote}
+                </p>
+
+                <button type="submit" className="btn-solid group w-full sm:w-auto">
+                  {t.contact.form.send}
+                  <HiPaperAirplane className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </button>
               </div>
 
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                  {t.contact.form.email}
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-                  placeholder={t.contact.form.emailPlaceholder}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-                  {t.contact.form.subject}
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-                  placeholder={t.contact.form.subjectPlaceholder}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                  {t.contact.form.message}
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows="5"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none"
-                  placeholder={t.contact.form.messagePlaceholder}
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full flex items-center justify-center gap-2 px-8 py-3 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors duration-200 shadow-md"
-              >
-                <HiPaperAirplane className="w-5 h-5" />
-                {t.contact.form.send}
-              </button>
+              {feedback && (
+                <p
+                  role="status"
+                  className="border-l-2 border-moss bg-moss/5 px-3 py-2.5 text-xs leading-relaxed text-moss sm:col-span-2"
+                >
+                  {feedback}
+                </p>
+              )}
             </form>
           </div>
         </div>
